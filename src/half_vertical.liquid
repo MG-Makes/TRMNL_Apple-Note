@@ -1,6 +1,6 @@
 {% assign note_text = Note | default: "" | strip %}
 {% assign note_length = note_text | size %}
-{% assign size_classes = "value--xsmall lg:value--small" %}
+{% assign size_classes = "value--xxsmall lg:value--xsmall" %}
 {% assign centered = false %}
 
 {% if note_length <= 8 %}
@@ -13,9 +13,9 @@
   {% assign size_classes = "value--large lg:value--xlarge" %}
   {% assign centered = true %}
 {% elsif note_length <= 140 %}
-  {% assign size_classes = "value--base lg:value--large" %}
+  {% assign size_classes = "value--xxsmall lg:value--xsmall" %}
 {% elsif note_length <= 260 %}
-  {% assign size_classes = "value--small lg:value--base" %}
+  {% assign size_classes = "value--xxsmall lg:value--xsmall" %}
 {% endif %}
 
 {% if apple_note_text_size == "classic" and note_length > 0 %}
