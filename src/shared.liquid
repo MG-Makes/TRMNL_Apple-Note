@@ -1,7 +1,20 @@
 {% comment %} Bold the line that starts with today's weekday (first three letters, any case). {% endcomment %}
 {% assign apple_note_today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%a" | downcase %}
 {% assign apple_note_lines = Note | default: "" | strip | escape | newline_to_br | split: "<br />" %}
+{% comment %} Whole note, with today's line bold. {% endcomment %}
 {% capture apple_note_html %}{% for line in apple_note_lines %}{% assign apple_note_day = line | strip | downcase | slice: 0, 3 %}{% if apple_note_day == apple_note_today %}<strong class="apple-note__today">{{ line | strip }}</strong>{% else %}{{ line | strip }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% endcapture %}
+{% comment %} Two-column version: split the lines so both columns end up about the same height. A line counts as one row plus one more per 20 characters, to allow for wrapping. {% endcomment %}
+{% assign apple_note_total = 0 %}
+{% for line in apple_note_lines %}{% assign apple_note_w = line | strip | size | divided_by: 20 | plus: 1 %}{% assign apple_note_total = apple_note_total | plus: apple_note_w %}{% endfor %}
+{% assign apple_note_half = apple_note_total | plus: 1 | divided_by: 2 %}
+{% assign apple_note_running = 0 %}
+{% assign apple_note_split = 0 %}
+{% for line in apple_note_lines %}{% assign apple_note_w = line | strip | size | divided_by: 20 | plus: 1 %}{% assign apple_note_running = apple_note_running | plus: apple_note_w %}{% if apple_note_split == 0 and apple_note_running >= apple_note_half %}{% assign apple_note_split = forloop.index %}{% endif %}{% endfor %}
+{% comment %} If the second column would start with a blank line, the last line of the first column is a heading for it, so move that line over. {% endcomment %}
+{% assign apple_note_next = apple_note_lines[apple_note_split] | default: "" | strip %}
+{% if apple_note_next == "" and apple_note_split > 1 %}{% assign apple_note_split = apple_note_split | minus: 1 %}{% endif %}
+{% capture apple_note_left %}{% for line in apple_note_lines limit: apple_note_split %}{% assign apple_note_day = line | strip | downcase | slice: 0, 3 %}{% if apple_note_day == apple_note_today %}<strong class="apple-note__today">{{ line | strip }}</strong>{% else %}{{ line | strip }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% endcapture %}
+{% capture apple_note_right %}{% for line in apple_note_lines offset: apple_note_split %}{% assign apple_note_day = line | strip | downcase | slice: 0, 3 %}{% if apple_note_day == apple_note_today %}<strong class="apple-note__today">{{ line | strip }}</strong>{% else %}{{ line | strip }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% endcapture %}
 {% assign apple_note_font = trmnl.plugin_settings.custom_fields_values.font | default: "nico" | strip | downcase %}
 {% case apple_note_font %}
   {% when "inter" %}{% assign apple_note_font_css = '"Inter Variable", Inter, sans-serif' %}
@@ -30,8 +43,9 @@
 <style>
   .apple-note__today { font-weight: 700; {% if apple_note_font_css == "" %}font-family: "NicoBold", sans-serif;{% endif %} }
   {% if apple_note_font_css != "" %}.apple-note__text, .apple-note-classic__text { font-family: {{ apple_note_font_css }} !important; }{% endif %}
-  /* Long notes flow into extra columns instead of running off the bottom. */
-  .apple-note__cols { height: 100%; column-width: 10em; column-gap: 16px; column-fill: auto; overflow: hidden; }
+  /* Long notes in the half vertical layout use two side-by-side columns. */
+  .apple-note__split { display: flex; gap: 16px; width: 100%; align-items: flex-start; }
+  .apple-note__split > .value { flex: 1 1 0; min-width: 0; }
   .apple-note__text { max-width: 100%; overflow-wrap: anywhere; }
   /* Classic preserves the legacy CSS-pixel scale; Maximise uses device-specific framework values. */
   .apple-note-classic { max-height: 360px; overflow: hidden; font-size: var(--apple-note-classic-size); }
