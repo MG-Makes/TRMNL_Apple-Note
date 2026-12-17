@@ -26,7 +26,7 @@
       <div class="column">
         <div class="richtext">
           <div class="content apple-note-classic apple-note-classic--compact" data-classic-size="{{ classic_size }}">
-            <p class="text--left apple-note-classic__text">{{ note_text | escape | newline_to_br }}</p>
+            <p class="text--left apple-note-classic__text">{{ apple_note_html }}</p>
           </div>
         </div>
       </div>
@@ -40,7 +40,7 @@
       <div class="description description--large lg:description--xlarge">Share an Apple Note to get started.</div>
     </div>
   {% else %}
-    <div class="value {{ size_classes }} apple-note__text{% if centered %} text--center{% else %} text--left{% endif %}" data-overflow="true">{{ note_text | escape | newline_to_br }}</div>
+    <div class="value {{ size_classes }} apple-note__text{% if centered %} text--center{% else %} text--left{% endif %}" data-overflow="true">{{ apple_note_html }}</div>
   {% endif %}
 </div>
 {% endif %}

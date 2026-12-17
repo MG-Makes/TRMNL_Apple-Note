@@ -1,3 +1,7 @@
+{% comment %} Bold the line that starts with today's weekday (first three letters, any case). {% endcomment %}
+{% assign apple_note_today = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%a" | downcase %}
+{% assign apple_note_lines = Note | default: "" | strip | escape | newline_to_br | split: "<br />" %}
+{% capture apple_note_html %}{% for line in apple_note_lines %}{% assign apple_note_day = line | strip | downcase | slice: 0, 3 %}{% if apple_note_day == apple_note_today %}<strong class="apple-note__today">{{ line | strip }}</strong>{% else %}{{ line | strip }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% endcapture %}
 {% assign apple_note_font = trmnl.plugin_settings.custom_fields_values.font | default: "nico" | strip | downcase %}
 {% case apple_note_font %}
   {% when "inter" %}{% assign apple_note_font_css = '"Inter Variable", Inter, sans-serif' %}
@@ -24,6 +28,7 @@
 {% endif %}
 
 <style>
+  .apple-note__today { font-weight: 700; {% if apple_note_font_css == "" %}font-family: "NicoBold", sans-serif;{% endif %} }
   {% if apple_note_font_css != "" %}.apple-note__text, .apple-note-classic__text { font-family: {{ apple_note_font_css }} !important; }{% endif %}
   /* Long notes flow into extra columns instead of running off the bottom. */
   .apple-note__cols { height: 100%; column-width: 10em; column-gap: 16px; column-fill: auto; overflow: hidden; }
