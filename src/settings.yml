@@ -41,6 +41,18 @@ custom_fields:
   - Classic: classic
   - Maximise: maximise
   default: maximise
+- keyname: font
+  field_type: select
+  name: Font
+  description: The font used for the note text.
+  options:
+  - Nico Clean (default): nico
+  - Nico Bold: nico_bold
+  - Inter: inter
+  - BlockKie: blockkie
+  - Dogica Pixel: dogica
+  - Nico Pups: nico_pups
+  default: nico
 name: Apple Note
 description: Send Apple Notes to your TRMNL
 refresh_interval: 60

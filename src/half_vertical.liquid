@@ -40,7 +40,7 @@
       <div class="description description--large lg:description--xlarge">Share an Apple Note to get started.</div>
     </div>
   {% else %}
-    <div class="value {{ size_classes }} apple-note__text{% if centered %} text--center{% else %} text--left{% endif %}" data-overflow="true">{{ note_text | escape | newline_to_br }}</div>
+    <div class="value {{ size_classes }} apple-note__text{% if centered %} text--center{% else %} text--left{% if note_length > 260 %} apple-note__cols{% endif %}{% endif %}" data-overflow="true">{{ note_text | escape | newline_to_br }}</div>
   {% endif %}
 </div>
 {% endif %}
