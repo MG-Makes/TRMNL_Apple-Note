@@ -10,7 +10,7 @@ refresh_interval_floor: '5'
 polling_url: ''
 polling_headers: ''
 polling_body: ''
-id: 191420
+id: 573722
 oauth_enabled: 'false'
 oauth_pkce_enabled: 'no'
 custom_fields:
@@ -53,6 +53,6 @@ custom_fields:
   - Dogica Pixel: dogica
   - Nico Pups: nico_pups
   default: nico
-name: Apple Note
+name: Meals/Groceries
 description: Send Apple Notes to your TRMNL
 refresh_interval: 60
