@@ -5,13 +5,13 @@
 
 {% if note_length <= 8 %}
   {% assign size_classes = "value--mega lg:value--giga" %}
-  {% assign centered = true %}
+  {% assign centered = false %}
 {% elsif note_length <= 20 %}
   {% assign size_classes = "value--xxxlarge lg:value--mega" %}
-  {% assign centered = true %}
+  {% assign centered = false %}
 {% elsif note_length <= 60 %}
   {% assign size_classes = "value--xlarge lg:value--xxlarge" %}
-  {% assign centered = true %}
+  {% assign centered = false %}
 {% elsif note_length <= 140 %}
   {% assign size_classes = "value--base lg:value--large" %}
 {% elsif note_length <= 260 %}
