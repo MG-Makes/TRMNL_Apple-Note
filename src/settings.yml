@@ -55,4 +55,4 @@ custom_fields:
   default: nico
 name: Meals/Groceries
 description: Send Apple Notes to your TRMNL
-refresh_interval: 60
+refresh_interval: 30
